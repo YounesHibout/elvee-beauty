@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elvée Beauty — Microcurrent Face Lifting Device</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black: #060606;
+  --rich: #0e0c0a;
+  --card: #131210;
+  --mid: #1a1715;
+  --gold: #c9a96e;
+  --gold-light: #e8d5b0;
+  --gold-dim: rgba(201,169,110,0.15);
+  --white: #f7f2ed;
+  --muted: rgba(247,242,237,0.55);
+  --border: rgba(201,169,110,0.12);
+}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;font-size:16px}
+body{background:var(--black);color:var(--white);font-family:'Jost',sans-serif;font-weight:300;overflow-x:hidden;cursor:default}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--black)}
+::-webkit-scrollbar-thumb{background:var(--gold-dim);border-radius:2px}
+
+/* ANNOUNCEMENT */
+.announce{background:var(--gold);color:#000;text-align:center;padding:9px 16px;font-size:10.5px;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;position:relative;z-index:200}
+
+/* NAV */
+nav{position:fixed;top:36px;left:0;right:0;z-index:150;padding:22px 60px;display:flex;align-items:center;justify-content:space-between;transition:all 0.5s cubic-bezier(0.16,1,0.3,1)}
+nav.scrolled{top:0;background:rgba(6,6,6,0.96);backdrop-filter:blur(12px);padding:16px 60px;border-bottom:1px solid var(--border)}
+.logo{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:500;letter-spacing:0.25em;text-transform:uppercase;color:var(--white);text-decoration:none}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);text-decoration:none;opacity:0.6;transition:opacity 0.3s,color 0.3s}
+.nav-links a:hover{opacity:1;color:var(--gold)}
+.nav-right{display:flex;align-items:center;gap:20px}
+.nav-cart{position:relative;cursor:pointer;opacity:0.7;transition:opacity 0.3s;font-size:18px}
+.nav-cart:hover{opacity:1}
+.cart-count{position:absolute;top:-6px;right:-6px;background:var(--gold);color:#000;width:16px;height:16px;border-radius:50%;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.nav-btn{font-size:10px;letter-spacing:0.2em;text-transform:uppercase;background:var(--gold);color:#000;padding:10px 24px;text-decoration:none;font-weight:500;transition:background 0.3s,transform 0.2s}
+.nav-btn:hover{background:var(--gold-light);transform:translateY(-1px)}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;padding:0 60px;padding-top:120px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 70% 90% at 65% 40%,rgba(201,169,110,0.07) 0%,transparent 65%),radial-gradient(ellipse 40% 50% at 20% 70%,rgba(201,169,110,0.04) 0%,transparent 60%)}
+.hero-left{position:relative;z-index:2}
+.eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:28px;opacity:0;animation:fadeUp 0.8s 0.2s forwards}
+.eyebrow-line{width:32px;height:1px;background:var(--gold)}
+.eyebrow-text{font-size:10px;letter-spacing:0.35em;text-transform:uppercase;color:var(--gold)}
+.hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,88px);font-weight:300;line-height:1.04;margin-bottom:28px;opacity:0;animation:fadeUp 0.9s 0.35s forwards}
+.hero-title em{font-style:italic;color:var(--gold)}
+.hero-title strong{font-weight:600;display:block}
+.hero-sub{font-size:15px;line-height:1.85;color:var(--muted);max-width:440px;margin-bottom:44px;opacity:0;animation:fadeUp 0.9s 0.5s forwards}
+.hero-actions{display:flex;gap:18px;align-items:center;opacity:0;animation:fadeUp 0.9s 0.65s forwards;flex-wrap:wrap}
+.btn-gold{background:var(--gold);color:#000;padding:16px 40px;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-block}
+.btn-gold:hover{background:var(--gold-light);transform:translateY(-2px)}
+.btn-outline{border:1px solid rgba(247,242,237,0.25);color:var(--white);padding:16px 32px;font-size:11px;letter-spacing:0.15em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;display:inline-block}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.hero-trust{display:flex;gap:28px;margin-top:44px;opacity:0;animation:fadeUp 0.9s 0.8s forwards}
+.trust-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+.trust-icon{color:var(--gold);font-size:14px}
+
+/* HERO VISUAL */
+.hero-right{position:relative;display:flex;align-items:center;justify-content:center;opacity:0;animation:fadeIn 1.5s 0.5s forwards}
+.device-wrap{position:relative;width:380px;height:480px}
+.device-bg-ring{position:absolute;inset:-30px;border-radius:50%;border:1px solid var(--border);animation:spin 25s linear infinite}
+.device-bg-ring::after{content:'';position:absolute;top:-5px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--gold)}
+.device-bg-ring2{position:absolute;inset:20px;border-radius:50%;border:1px solid rgba(201,169,110,0.06);animation:spin 40s linear infinite reverse}
+.device-glow{position:absolute;inset:40px;border-radius:50%;background:radial-gradient(circle,rgba(201,169,110,0.12) 0%,transparent 70%);animation:breathe 4s ease-in-out infinite}
+.device-body{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:160px;height:280px;background:linear-gradient(165deg,#2a2520 0%,#141210 50%,#1e1a16 100%);border-radius:80px 80px 70px 70px;box-shadow:0 0 80px rgba(201,169,110,0.12),inset 0 1px 0 rgba(255,255,255,0.06),0 40px 80px rgba(0,0,0,0.6);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.device-gem{width:50px;height:50px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.3),rgba(201,169,110,0.05));border:1px solid rgba(201,169,110,0.3);display:flex;align-items:center;justify-content:center;animation:pulse-gem 3s ease-in-out infinite}
+.device-gem-inner{width:24px;height:24px;border-radius:50%;background:var(--gold);opacity:0.7}
+.device-logo-text{font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.4em;text-transform:uppercase;color:var(--gold);opacity:0.8}
+.device-dots{display:flex;gap:5px}
+.device-dot-sm{width:5px;height:5px;border-radius:50%;background:var(--gold);opacity:0.3}
+.device-dot-sm.active{opacity:0.9}
+.device-float-1{position:absolute;top:30px;right:-10px;background:var(--card);border:1px solid var(--border);padding:10px 14px;border-radius:8px;font-size:11px;white-space:nowrap;animation:floatY 4s ease-in-out infinite}
+.device-float-2{position:absolute;bottom:60px;left:-20px;background:var(--card);border:1px solid var(--border);padding:10px 14px;border-radius:8px;font-size:11px;white-space:nowrap;animation:floatY 4s ease-in-out 1.5s infinite}
+.float-label{color:var(--muted);font-size:10px;margin-bottom:2px;letter-spacing:0.05em}
+.float-val{color:var(--white);font-weight:500;font-size:13px}
+.float-gold{color:var(--gold)}
+
+/* MARQUEE */
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;background:rgba(201,169,110,0.02)}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee-item{display:flex;align-items:center;gap:36px;padding:0 36px;font-size:10px;letter-spacing:0.3em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
+.marquee-sep{width:3px;height:3px;border-radius:50%;background:var(--gold);opacity:0.4}
+
+/* COUNTDOWN */
+.countdown-bar{background:var(--rich);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 60px;display:flex;align-items:center;justify-content:center;gap:40px;flex-wrap:wrap}
+.cd-label{font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted)}
+.cd-timer{display:flex;gap:16px;align-items:center}
+.cd-block{text-align:center}
+.cd-num{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--gold);line-height:1;display:block}
+.cd-unit{font-size:9px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.cd-sep{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--gold);opacity:0.4;margin-bottom:12px}
+.cd-offer{font-size:12px;color:var(--white);font-weight:500}
+.cd-offer span{color:var(--gold)}
+
+/* PRODUCT SECTION */
+.product-section{padding:120px 60px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;max-width:1440px;margin:0 auto}
+.product-img-wrap{position:relative}
+.product-img-card{background:linear-gradient(150deg,var(--card) 0%,#0a0907 100%);border:1px solid var(--border);min-height:560px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.product-img-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.product-img-card::after{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,169,110,0.06) 0%,transparent 70%)}
+.product-3d{width:190px;height:310px;background:linear-gradient(160deg,#2e2820 0%,#141210 55%,#201c18 100%);border-radius:95px 95px 80px 80px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;position:relative;z-index:1;box-shadow:0 0 100px rgba(201,169,110,0.1),0 60px 100px rgba(0,0,0,0.5),inset 0 1px 0 rgba(255,255,255,0.05)}
+.product-3d::after{content:'ELVÉE';font-family:'Cormorant Garamond',serif;font-size:11px;letter-spacing:0.5em;color:var(--gold);opacity:0.7;position:absolute;bottom:50px}
+.product-gem-lg{width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,rgba(201,169,110,0.25),rgba(201,169,110,0.05));border:1px solid rgba(201,169,110,0.35);display:flex;align-items:center;justify-content:center}
+.product-gem-core{width:28px;height:28px;border-radius:50%;background:var(--gold);opacity:0.75}
+.product-strip{width:60px;height:3px;border-radius:2px;background:rgba(201,169,110,0.2)}
+.badge-sale{position:absolute;top:28px;right:-16px;background:var(--gold);color:#000;padding:10px 16px;font-size:10px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;line-height:1.5}
+.badge-stock{position:absolute;bottom:28px;left:28px;background:rgba(6,6,6,0.9);border:1px solid var(--border);padding:8px 14px;font-size:11px;color:var(--white);display:flex;align-items:center;gap:8px}
+.stock-dot{width:6px;height:6px;border-radius:50%;background:#4ade80;animation:blink 2s ease-in-out infinite}
+.product-info{}
+.product-rating{display:flex;align-items:center;gap:10px;margin-bottom:20px}
+.stars{color:var(--gold);font-size:13px;letter-spacing:2px}
+.rating-text{font-size:12px;color:var(--muted)}
+.product-title{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,3.5vw,50px);font-weight:300;line-height:1.1;margin-bottom:20px}
+.product-title em{font-style:italic;color:var(--gold)}
+.product-desc{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:32px}
+.feat-list{list-style:none;margin-bottom:36px;display:flex;flex-direction:column;gap:12px}
+.feat-list li{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:rgba(247,242,237,0.75);line-height:1.6}
+.feat-check{color:var(--gold);font-size:12px;margin-top:2px;flex-shrink:0}
+.price-block{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.price-now{font-family:'Cormorant Garamond',serif;font-size:46px;font-weight:300}
+.price-was{font-size:20px;color:var(--muted);text-decoration:line-through}
+.price-badge{background:rgba(201,169,110,0.12);border:1px solid rgba(201,169,110,0.25);color:var(--gold);font-size:11px;font-weight:600;letter-spacing:0.1em;padding:5px 12px}
+.price-note{font-size:11px;color:var(--muted);margin-bottom:28px}
+.buy-btn{width:100%;background:var(--gold);color:#000;padding:18px;font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;border:none;cursor:pointer;transition:all 0.3s;margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}
+.buy-btn:hover{background:var(--gold-light);transform:translateY(-2px)}
+.guarantee-row{display:flex;align-items:center;justify-content:center;gap:20px;font-size:11px;color:var(--muted);padding:14px 0;border-top:1px solid var(--border)}
+.guarantee-item{display:flex;align-items:center;gap:5px}
+
+/* UPSELL */
+.upsell-section{padding:0 60px 80px;max-width:1440px;margin:0 auto}
+.upsell-title{font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:var(--muted);margin-bottom:20px}
+.upsell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.upsell-card{background:var(--card);border:1px solid var(--border);padding:20px;display:flex;align-items:center;gap:16px;cursor:pointer;transition:border-color 0.3s}
+.upsell-card:hover{border-color:rgba(201,169,110,0.35)}
+.upsell-icon{width:48px;height:48px;border-radius:50%;background:var(--gold-dim);display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.upsell-name{font-size:13px;color:var(--white);margin-bottom:3px}
+.upsell-price{font-size:12px;color:var(--gold)}
+.upsell-add{font-size:10px;color:var(--muted);margin-top:4px}
+
+/* PROMISES */
+.promises{padding:100px 60px;background:var(--rich);position:relative;overflow:hidden}
+.promises::before{content:'ELVÉE';position:absolute;font-family:'Cormorant Garamond',serif;font-size:300px;font-weight:600;color:rgba(255,255,255,0.012);top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none;letter-spacing:0.08em}
+.section-header{text-align:center;margin-bottom:72px}
+.section-header .eyebrow{justify-content:center}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,4vw,52px);font-weight:300;line-height:1.1}
+.sec-title em{font-style:italic;color:var(--gold)}
+.promises-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);max-width:1200px;margin:0 auto}
+.promise-card{background:var(--rich);padding:44px 32px;text-align:center;transition:background 0.3s}
+.promise-card:hover{background:rgba(201,169,110,0.04)}
+.promise-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(201,169,110,0.18);line-height:1;margin-bottom:16px}
+.promise-title{font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.promise-body{font-size:13px;line-height:1.8;color:var(--muted)}
+
+/* HOW IT WORKS */
+.how{padding:120px 60px;max-width:1200px;margin:0 auto}
+.steps-wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:64px;background:var(--border)}
+.step{background:var(--black);padding:50px 36px;position:relative;overflow:hidden;transition:background 0.3s}
+.step:hover{background:rgba(201,169,110,0.03)}
+.step::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:transparent;transition:background 0.3s}
+.step:hover::before{background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.step-n{font-family:'Cormorant Garamond',serif;font-size:80px;font-weight:300;color:rgba(201,169,110,0.1);line-height:1;margin-bottom:24px}
+.step-t{font-size:12px;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);margin-bottom:12px}
+.step-b{font-size:13px;line-height:1.85;color:var(--muted)}
+
+/* BEFORE AFTER */
+.ba-section{padding:100px 60px;background:var(--rich)}
+.ba-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;max-width:1200px;margin:64px auto 0;align-items:center}
+.ba-stats{display:flex;flex-direction:column;gap:32px}
+.stat-item{display:flex;align-items:flex-start;gap:20px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.stat-item:last-child{border-bottom:none;padding-bottom:0}
+.stat-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:var(--gold);line-height:1;flex-shrink:0;min-width:100px}
+.stat-text-wrap{}
+.stat-label{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--white);margin-bottom:6px}
+.stat-desc{font-size:13px;line-height:1.7;color:var(--muted)}
+.ba-visual{position:relative;height:500px;background:linear-gradient(135deg,var(--card),#0a0907);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ba-visual::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 60% 60% at 50% 50%,rgba(201,169,110,0.06) 0%,transparent 70%)}
+.ba-label{font-family:'Cormorant Garamond',serif;font-size:28px;font-style:italic;color:var(--gold);opacity:0.6;position:relative;z-index:1}
+
+/* REVIEWS */
+.reviews{padding:120px 60px;background:var(--black)}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1200px;margin:64px auto 0}
+.review-card{background:var(--card);border:1px solid var(--border);padding:36px;transition:border-color 0.3s,transform 0.3s}
+.review-card:hover{border-color:rgba(201,169,110,0.3);transform:translateY(-4px)}
+.review-stars{color:var(--gold);font-size:12px;letter-spacing:3px;margin-bottom:18px}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:300;font-style:italic;line-height:1.65;color:var(--white);margin-bottom:24px}
+.review-author{font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold)}
+.review-loc{font-size:12px;color:var(--muted);margin-top:4px}
+.review-verified{font-size:10px;color:rgba(74,222,128,0.8);margin-top:6px;display:flex;align-items:center;gap:4px}
+
+/* CTA FINAL */
+.cta-final{padding:140px 60px;text-align:center;position:relative;overflow:hidden}
+.cta-final::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 90% 70% at 50% 50%,rgba(201,169,110,0.06) 0%,transparent 70%)}
+.cta-final .sec-title{font-size:clamp(42px,6vw,78px);max-width:800px;margin:0 auto 24px;position:relative}
+.cta-final .cta-sub{font-size:15px;color:var(--muted);max-width:500px;margin:0 auto 52px;line-height:1.8;position:relative}
+.cta-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative}
+.cta-note{margin-top:20px;font-size:11px;color:var(--muted);letter-spacing:0.08em;position:relative}
+
+/* FOOTER */
+footer{border-top:1px solid var(--border);padding:70px 60px 40px;background:var(--rich)}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:60px;margin-bottom:52px}
+.footer-logo-wrap .logo{display:block;margin-bottom:18px}
+.footer-desc{font-size:13px;line-height:1.9;color:var(--muted);max-width:250px;margin-bottom:24px}
+.footer-social{display:flex;gap:14px}
+.social-btn{width:36px;height:36px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--muted);cursor:pointer;transition:all 0.3s;text-decoration:none}
+.social-btn:hover{border-color:var(--gold);color:var(--gold)}
+.footer-col h4{font-size:10px;letter-spacing:0.25em;text-transform:uppercase;color:var(--gold);margin-bottom:20px}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:11px}
+.footer-col a{font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.3s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:28px;display:flex;justify-content:space-between;align-items:center;font-size:11px;color:rgba(247,242,237,0.25);flex-wrap:wrap;gap:12px}
+.footer-pay{display:flex;gap:8px}
+.pay-badge{background:rgba(255,255,255,0.06);border:1px solid var(--border);padding:4px 10px;font-size:10px;color:var(--muted);border-radius:3px}
+
+/* STICKY CART */
+.sticky-cart{position:fixed;bottom:28px;right:28px;z-index:200;opacity:0;transform:translateY(20px);transition:all 0.4s cubic-bezier(0.16,1,0.3,1);pointer-events:none}
+.sticky-cart.visible{opacity:1;transform:translateY(0);pointer-events:all}
+.sticky-cart-btn{background:var(--gold);color:#000;padding:14px 28px;font-size:11px;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;border:none;cursor:pointer;display:flex;align-items:center;gap:10px;box-shadow:0 8px 40px rgba(201,169,110,0.35);transition:all 0.3s}
+.sticky-cart-btn:hover{background:var(--gold-light);transform:translateY(-2px)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+@keyframes breathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.1);opacity:0.7}}
+@keyframes pulse-gem{0%,100%{box-shadow:0 0 0 0 rgba(201,169,110,0.4)}50%{box-shadow:0 0 0 12px rgba(201,169,110,0)}}
+@keyframes floatY{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.4}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(36px);transition:opacity 0.9s cubic-bezier(0.16,1,0.3,1),transform 0.9s cubic-bezier(0.16,1,0.3,1)}
+.reveal.on{opacity:1;transform:none}
+.reveal-delay-1{transition-delay:0.1s}
+.reveal-delay-2{transition-delay:0.2s}
+.reveal-delay-3{transition-delay:0.3s}
+
+/* MOBILE */
+@media(max-width:960px){
+  nav{padding:16px 24px}
+  nav.scrolled{padding:14px 24px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:100px 24px 60px;text-align:center}
+  .hero-right{display:none}
+  .eyebrow{justify-content:center}
+  .hero-trust{justify-content:center;flex-wrap:wrap}
+  .hero-actions{justify-content:center}
+  .countdown-bar{padding:20px 24px;gap:20px}
+  .product-section{grid-template-columns:1fr;padding:60px 24px;gap:50px}
+  .upsell-section{padding:0 24px 60px}
+  .upsell-grid{grid-template-columns:1fr}
+  .promises{padding:60px 24px}
+  .promises-grid{grid-template-columns:1fr 1fr}
+  .how{padding:60px 24px}
+  .steps-wrap{grid-template-columns:1fr}
+  .ba-section{padding:60px 24px}
+  .ba-grid{grid-template-columns:1fr}
+  .ba-visual{height:260px}
+  .reviews{padding:60px 24px}
+  .reviews-grid{grid-template-columns:1fr}
+  .cta-final{padding:80px 24px}
+  footer{padding:50px 24px 30px}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:36px}
+  .footer-bottom{flex-direction:column;text-align:center}
+  .sticky-cart-btn span.full{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="announce">🔥 TIJDELIJKE AANBIEDING — 39% KORTING + GRATIS VERZENDING · VANDAAG BESTELD = MORGEN IN HUIS</div>
+
+<nav id="navbar">
+  <a href="#" class="logo">ELV<span>É</span>E</a>
+  <ul class="nav-links">
+    <li><a href="#product">Shop</a></li>
+    <li><a href="#how">Hoe het werkt</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#">Over ons</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-cart">🛒<span class="cart-count">0</span></div>
+    <a href="#product" class="nav-btn">Bestel nu</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">
+      <span class="eyebrow-line"></span>
+      <span class="eyebrow-text">Nieuw — Microcurrent Face Lifting</span>
+    </div>
+    <h1 class="hero-title">
+      Salon<em>resultaat.</em>
+      <strong>Thuis prijs.</strong>
+    </h1>
+    <p class="hero-sub">Elvée Beauty brengt professionele skincaretools aan jouw deur. Zichtbaar strakker en stralender in 7 dagen — of geld terug.</p>
+    <div class="hero-actions">
+      <a href="#product" class="btn-gold">Bekijk het device →</a>
+      <a href="#how" class="btn-outline">Hoe het werkt</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><span class="trust-icon">✦</span>10.000+ klanten</div>
+      <div class="trust-item"><span class="trust-icon">✦</span>CE Gecertificeerd</div>
+      <div class="trust-item"><span class="trust-icon">✦</span>30 dagen garantie</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="device-wrap">
+      <div class="device-bg-ring"></div>
+      <div class="device-bg-ring2"></div>
+      <div class="device-glow"></div>
+      <div class="device-body">
+        <div class="device-gem"><div class="device-gem-inner"></div></div>
+        <div class="device-logo-text">Elvée</div>
+        <div class="device-dots">
+          <div class="device-dot-sm active"></div>
+          <div class="device-dot-sm"></div>
+          <div class="device-dot-sm"></div>
+        </div>
+      </div>
+      <div class="device-float-1">
+        <div class="float-label">Intensiteit</div>
+        <div class="float-val">Niveau <span class="float-gold">3</span> / 5</div>
+      </div>
+      <div class="device-float-2">
+        <div class="float-label">Resultaat na</div>
+        <div class="float-val"><span class="float-gold">7</span> dagen</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <div class="marquee-item">Klinisch Getest<span class="marquee-sep"></span></div>
+    <div class="marquee-item">CE Gecertificeerd<span class="marquee-sep"></span></div>
+    <div class="marquee-item">Resultaat in 7 Dagen<span class="marquee-sep"></span></div>
+    <div class="marquee-item">30 Dagen Garantie<span class="marquee-sep"></span></div>
+    <div class="marquee-item">Gratis Verzending<span class="marquee-sep"></span></div>
+    <div class="marquee-item">10.000+ Tevreden Klanten<span class="marquee-sep"></span></div>
+    <div class="marquee-item">Klinisch Getest<span class="marquee-sep"></span></div>
+    <div class="marquee-item">CE Gecertificeerd<span class="marquee-sep"></span></div>
+    <div class="marquee-item">Resultaat in 7 Dagen<span class="marquee-sep"></span></div>
+    <div class="marquee-item">30 Dagen Garantie<span class="marquee-sep"></span></div>
+    <div class="marquee-item">Gratis Verzending<span class="marquee-sep"></span></div>
+    <div class="marquee-item">10.000+ Tevreden Klanten<span class="marquee-sep"></span></div>
+  </div>
+</div>
+
+<!-- COUNTDOWN -->
+<div class="countdown-bar">
+  <span class="cd-label">Aanbieding verloopt over</span>
+  <div class="cd-timer">
+    <div class="cd-block"><span class="cd-num" id="cd-h">08</span><div class="cd-unit">uren</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-block"><span class="cd-num" id="cd-m">47</span><div class="cd-unit">min</div></div>
+    <div class="cd-sep">:</div>
+    <div class="cd-block"><span class="cd-num" id="cd-s">32</span><div class="cd-unit">sec</div></div>
+  </div>
+  <span class="cd-offer">→ Bespaar nu <span>€35</span> op je bestelling</span>
+</div>
+
+<!-- PRODUCT -->
+<section class="product-section" id="product">
+  <div class="product-img-wrap reveal">
+    <div class="product-img-card">
+      <div class="product-3d">
+        <div class="product-gem-lg"><div class="product-gem-core"></div></div>
+        <div class="product-strip"></div>
+        <div class="product-strip" style="width:40px;opacity:0.5"></div>
+      </div>
+      <div class="badge-sale">39% Korting<br>Tijdelijk</div>
+      <div class="badge-stock"><span class="stock-dot"></span>Nog 8 op voorraad</div>
+    </div>
+  </div>
+  <div class="product-info reveal reveal-delay-1">
+    <div class="product-rating">
+      <div class="stars">★★★★★</div>
+      <span class="rating-text">4.9 / 5 · 847 beoordelingen</span>
+    </div>
+    <h2 class="product-title">Microcurrent<br><em>Face Lifting</em> Device<br>Pro V2</h2>
+    <p class="product-desc">Stimuleert je huidspieren met zachte EMS-microstroom technologie. Klinisch bewezen voor een zichtbaar lifting effect — zonder salon, zonder naald, zonder compromis.</p>
+    <ul class="feat-list">
+      <li><span class="feat-check">✦</span>Stimuleert collageenproductie met EMS-technologie</li>
+      <li><span class="feat-check">✦</span>Zichtbaar strakker effect na de eerste behandeling</li>
+      <li><span class="feat-check">✦</span>5 intensiteitsniveaus voor elk huidtype</li>
+      <li><span class="feat-check">✦</span>Oplaadbaar via USB-C — thuis en onderweg</li>
+      <li><span class="feat-check">✦</span>Dermatologisch getest · CE Gecertificeerd · EU Veiligheidsstandaard</li>
+    </ul>
+    <div class="price-block">
+      <span class="price-now">€54,95</span>
+      <span class="price-was">€89,95</span>
+      <span class="price-badge">BESPAAR €35</span>
+    </div>
+    <p class="price-note">Inclusief BTW · Gratis verzending · Levering in 3–5 werkdagen</p>
+    <button class="buy-btn" onclick="addToCart()">
+      <span>🛒</span>
+      <span class="full">Voeg toe aan winkelwagen</span>
+      <span class="mobile-only" style="display:none">Bestel nu</span>
+    </button>
+    <div class="guarantee-row">
+      <div class="guarantee-item">🔒 Veilig betalen</div>
+      <div class="guarantee-item">↩️ 30 dagen retour</div>
+      <div class="guarantee-item">⚡ Snelle levering</div>
+    </div>
+  </div>
+</section>
+
+<!-- UPSELL -->
+<div class="upsell-section">
+  <div class="upsell-title">Vaak samen besteld</div>
+  <div class="upsell-grid">
+    <div class="upsell-card reveal">
+      <div class="upsell-icon">💧</div>
+      <div>
+        <div class="upsell-name">Geleidingsgel 100ml</div>
+        <div class="upsell-price">+€19,95</div>
+        <div class="upsell-add">Nodig voor optimaal resultaat</div>
+      </div>
+    </div>
+    <div class="upsell-card reveal reveal-delay-1">
+      <div class="upsell-icon">🌿</div>
+      <div>
+        <div class="upsell-name">Gua Sha Steen</div>
+        <div class="upsell-price">+€24,95</div>
+        <div class="upsell-add">Perfecte combinatie met het device</div>
+      </div>
+    </div>
+    <div class="upsell-card reveal reveal-delay-2">
+      <div class="upsell-icon">✨</div>
+      <div>
+        <div class="upsell-name">Complete Elvée Bundel</div>
+        <div class="upsell-price">€89,95 <span style="color:var(--muted);font-size:11px;text-decoration:line-through">€109,85</span></div>
+        <div class="upsell-add">Bespaar €20 extra</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PROMISES -->
+<section class="promises" id="promises">
+  <div class="section-header reveal">
+    <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">De Elvée Belofte</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Waarom vrouwen kiezen<br>voor <em>Elvée Beauty</em></h2>
+  </div>
+  <div class="promises-grid">
+    <div class="promise-card reveal"><div class="promise-num">01</div><div class="promise-title">Salonresultaat Thuis</div><p class="promise-body">Professionele tools voor een fractie van de salonprijs. Bespaar honderden euro's per jaar.</p></div>
+    <div class="promise-card reveal reveal-delay-1"><div class="promise-num">02</div><div class="promise-title">Resultaat in 7 Dagen</div><p class="promise-body">Zichtbaar verschil gegarandeerd. Geen resultaat? Volledige terugbetaling — geen vragen.</p></div>
+    <div class="promise-card reveal reveal-delay-2"><div class="promise-num">03</div><div class="promise-title">CE Gecertificeerd</div><p class="promise-body">Klinisch getest en goedgekeurd voor de Europese markt. Veilig voor elk huidtype.</p></div>
+    <div class="promise-card reveal reveal-delay-3"><div class="promise-num">04</div><div class="promise-title">Premium Service</div><p class="promise-body">Direct persoonlijk contact. Snel, eerlijk en in jouw taal. Wij staan voor je klaar.</p></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="section-header reveal">
+    <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Zo simpel werkt het</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Jouw dagelijkse<br><em>Elvée ritueel</em></h2>
+  </div>
+  <div class="steps-wrap">
+    <div class="step reveal"><div class="step-n">01</div><div class="step-t">Reinig je huid</div><p class="step-b">Begin met een schoongemaakte huid. Breng een dun laagje geleidingsgel aan voor optimaal contact en maximaal resultaat.</p></div>
+    <div class="step reveal reveal-delay-1"><div class="step-n">02</div><div class="step-t">Behandel 5–10 minuten</div><p class="step-b">Beweeg het device langzaam in opwaartse bewegingen over je gezicht. Start op niveau 1, verhoog naar wens.</p></div>
+    <div class="step reveal reveal-delay-2"><div class="step-n">03</div><div class="step-t">Zie het verschil</div><p class="step-b">Direct na de behandeling voel je je huid strakker. Gebruik 4–5× per week voor blijvend, zichtbaar resultaat.</p></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="ba-section" id="results">
+  <div class="section-header reveal">
+    <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Klinische resultaten</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Geteste resultaten.<br><em>Bewezen effectief.</em></h2>
+  </div>
+  <div class="ba-grid">
+    <div class="ba-stats reveal">
+      <div class="stat-item">
+        <div class="stat-num">94%</div>
+        <div class="stat-text-wrap">
+          <div class="stat-label">Zichtbaar resultaat</div>
+          <div class="stat-desc">Van de gebruikers zag een merkbaar verschil in huidtextuur en -stevigheid na 2 weken dagelijks gebruik.</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">7×</div>
+        <div class="stat-text-wrap">
+          <div class="stat-label">Goedkoper dan salon</div>
+          <div class="stat-desc">Gemiddeld betaal je €80 per salonbehandeling. Met Elvée krijg je dezelfde technologie voor een fractie van de prijs.</div>
+        </div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">10K+</div>
+        <div class="stat-text-wrap">
+          <div class="stat-label">Tevreden klanten</div>
+          <div class="stat-desc">Vrouwen in heel Europa gebruiken het Elvée Face Lifting Device dagelijks als onderdeel van hun huidverzorgingsritueel.</div>
+        </div>
+      </div>
+    </div>
+    <div class="ba-visual reveal reveal-delay-1">
+      <div class="ba-label">Before / After</div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="section-header reveal">
+    <div class="eyebrow"><span class="eyebrow-line"></span><span class="eyebrow-text">Wat onze klanten zeggen</span><span class="eyebrow-line"></span></div>
+    <h2 class="sec-title">Echte vrouwen.<br><em>Echte resultaten.</em></h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card reveal">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Na 1 week gebruik zie ik al een duidelijk verschil. Mijn huid voelt zoveel strakker en ik krijg complimenten van iedereen om me heen."</p>
+      <div class="review-author">Sophie M.</div>
+      <div class="review-loc">Amsterdam, Nederland</div>
+      <div class="review-verified">✓ Geverifieerde aankoop</div>
+    </div>
+    <div class="review-card reveal reveal-delay-1">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ik was eerst sceptisch, maar dit device heeft me echt verrast. Het voelt professioneel en het resultaat is precies wat ik zocht."</p>
+      <div class="review-author">Laura V.</div>
+      <div class="review-loc">Antwerpen, België</div>
+      <div class="review-verified">✓ Geverifieerde aankoop</div>
+    </div>
+    <div class="review-card reveal reveal-delay-2">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Ik ga niet meer €80 per maand naar de schoonheidsspecialiste. Dit device doet exact hetzelfde — thuis, op mijn eigen tijd."</p>
+      <div class="review-author">Emma K.</div>
+      <div class="review-loc">Rotterdam, Nederland</div>
+      <div class="review-verified">✓ Geverifieerde aankoop</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="eyebrow reveal" style="justify-content:center"><span class="eyebrow-line"></span><span class="eyebrow-text">Beperkte aanbieding</span><span class="eyebrow-line"></span></div>
+  <h2 class="sec-title reveal">Jouw huid verdient<br>het <em>allerbeste.</em></h2>
+  <p class="cta-sub reveal">Vandaag 39% korting + gratis verzending. Nog slechts 8 stuks op voorraad.</p>
+  <div class="cta-actions reveal">
+    <a href="#product" class="btn-gold">Shop Elvée Beauty — €54,95</a>
+    <a href="#reviews" class="btn-outline">Lees alle reviews</a>
+  </div>
+  <p class="cta-note reveal">30 dagen niet-goed-geld-terug garantie · Gratis retourneren · Veilig betalen</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-logo-wrap">
+      <a href="#" class="logo">ELV<span>É</span>E</a>
+      <p class="footer-desc">Professionele skincaretools voor de moderne vrouw. Salonresultaat, thuis, op jouw moment.</p>
+      <div class="footer-social">
+        <a href="#" class="social-btn">📸</a>
+        <a href="#" class="social-btn">🎵</a>
+        <a href="#" class="social-btn">📌</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Producten</h4>
+      <ul>
+        <li><a href="#">Face Lifting Device</a></li>
+        <li><a href="#">LED Masker</a></li>
+        <li><a href="#">Geleidingsgel</a></li>
+        <li><a href="#">Bundels & Deals</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Service</h4>
+      <ul>
+        <li><a href="#">Veelgestelde vragen</a></li>
+        <li><a href="#">Verzending & retour</a></li>
+        <li><a href="#">Contact</a></li>
+        <li><a href="#">Over Elvée Beauty</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Volg ons</h4>
+      <ul>
+        <li><a href="#">@elveebeauty op TikTok</a></li>
+        <li><a href="#">@elveebeauty op Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2024 Elvée Beauty. Alle rechten voorbehouden.</span>
+    <div class="footer-pay">
+      <div class="pay-badge">iDEAL</div>
+      <div class="pay-badge">Visa</div>
+      <div class="pay-badge">Mastercard</div>
+      <div class="pay-badge">PayPal</div>
+      <div class="pay-badge">Klarna</div>
+    </div>
+    <span>Privacy · Voorwaarden · Cookies</span>
+  </div>
+</footer>
+
+<!-- STICKY CART -->
+<div class="sticky-cart" id="sticky-cart">
+  <button class="sticky-cart-btn" onclick="addToCart()">
+    🛒 <span class="full">Bestel nu — €54,95</span>
+  </button>
+</div>
+
+<script>
+// NAV SCROLL
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('sticky-cart').classList.toggle('visible', window.scrollY > 400);
+});
+
+// REVEAL ON SCROLL
+const revealEls = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) { setTimeout(() => e.target.classList.add('on'), i * 70); }
+  });
+}, { threshold: 0.08 });
+revealEls.forEach(el => revealObs.observe(el));
+
+// COUNTDOWN TIMER
+let endTime = Date.now() + (8 * 3600 + 47 * 60 + 32) * 1000;
+function updateTimer() {
+  const diff = Math.max(0, endTime - Date.now());
+  const h = Math.floor(diff / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cd-h').textContent = String(h).padStart(2,'0');
+  document.getElementById('cd-m').textContent = String(m).padStart(2,'0');
+  document.getElementById('cd-s').textContent = String(s).padStart(2,'0');
+}
+setInterval(updateTimer, 1000);
+updateTimer();
+
+// CART
+let cartCount = 0;
+function addToCart() {
+  cartCount++;
+  document.querySelector('.cart-count').textContent = cartCount;
+  const btn = document.querySelector('.buy-btn');
+  btn.textContent = '✓ Toegevoegd aan winkelwagen!';
+  btn.style.background = '#2d7a4f';
+  btn.style.color = '#fff';
+  setTimeout(() => {
+    btn.innerHTML = '<span>🛒</span><span>Voeg toe aan winkelwagen</span>';
+    btn.style.background = '';
+    btn.style.color = '';
+  }, 2500);
+}
+</script>
+</body>
+</html>
